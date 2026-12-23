@@ -48,7 +48,7 @@ module.exports = grammar({
         optional(field("value", choice($.platform_known_value, $.meta_value))),
       ),
     platform_meta_keyword: ($) => token(prec(2, "#platform")),
-    platform_known_value: ($) => token(/\s+(?:megadrive|mdsdrv)[^\n]*/),
+    platform_known_value: ($) => token(/[ \t]+(?:megadrive|mdsdrv)[^\n]*/),
 
     option_meta: ($) =>
       seq(
@@ -56,7 +56,7 @@ module.exports = grammar({
         optional(field("value", choice($.option_known_value, $.meta_value))),
       ),
     option_meta_keyword: ($) => token(prec(2, "#option")),
-    option_known_value: ($) => token(/\s+noextpitch[^\n]*/),
+    option_known_value: ($) => token(/[ \t]+noextpitch[^\n]*/),
 
     group_meta: ($) =>
       seq(
@@ -64,7 +64,7 @@ module.exports = grammar({
         optional(field("value", choice($.group_known_value, $.meta_value))),
       ),
     group_meta_keyword: ($) => token(prec(2, "#group")),
-    group_known_value: ($) => token(/\s+(?:bgm|se)[^\n]*/),
+    group_known_value: ($) => token(/[ \t]+(?:bgm|se)[^\n]*/),
 
     timesig_meta: ($) =>
       seq(
@@ -72,7 +72,7 @@ module.exports = grammar({
         optional(field("value", choice($.timesig_known_value, $.meta_value))),
       ),
     timesig_meta_keyword: ($) => token(prec(2, "#timesig")),
-    timesig_known_value: ($) => token(/\s+(?:\d+\s*\/\s*\d+|no)[^\n]*/),
+    timesig_known_value: ($) => token(/[ \t]+(?:\d+[ \t]*\/[ \t]*\d+|no)[^\n]*/),
 
     generic_meta: ($) =>
       seq(
@@ -83,7 +83,7 @@ module.exports = grammar({
       token(
         /#(?:title|composer|author|date|comment|game|composerj|programmer|include|pcmpath|[A-Za-z][A-Za-z0-9_-]*)/,
       ),
-    meta_value: ($) => token(/\s+[^\n]*/),
+    meta_value: ($) => token(/[ \t]+\S[^\n]*/),
     at_command: ($) => token(/@(?:[A-Za-z]\d+|\d+)/),
 
     instrument_type: ($) => token(/(?:fm|psg|pcm|2op)/),

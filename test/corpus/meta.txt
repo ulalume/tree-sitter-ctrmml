@@ -1,0 +1,48 @@
+==================
+A meta command without a value ends at its line
+==================
+
+#title
+#platform
+@1 fm
+
+---
+
+(source_file
+  (meta_command
+    (generic_meta
+      keyword: (meta_keyword)))
+  (meta_command
+    (platform_meta
+      keyword: (platform_meta_keyword)))
+  (at_command)
+  (instrument_type))
+
+==================
+Known and free values
+==================
+
+#title Song
+#platform mdsdrv
+#platform other
+#timesig 3 / 4
+
+---
+
+(source_file
+  (meta_command
+    (generic_meta
+      keyword: (meta_keyword)
+      value: (meta_value)))
+  (meta_command
+    (platform_meta
+      keyword: (platform_meta_keyword)
+      value: (platform_known_value)))
+  (meta_command
+    (platform_meta
+      keyword: (platform_meta_keyword)
+      value: (meta_value)))
+  (meta_command
+    (timesig_meta
+      keyword: (timesig_meta_keyword)
+      value: (timesig_known_value))))
