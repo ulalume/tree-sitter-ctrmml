@@ -156,7 +156,7 @@
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "\\s+(?:megadrive|mdsdrv)[^\\n]*"
+        "value": "[ \\t]+(?:megadrive|mdsdrv)[^\\n]*"
       }
     },
     "option_meta": {
@@ -212,7 +212,7 @@
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "\\s+noextpitch[^\\n]*"
+        "value": "[ \\t]+noextpitch[^\\n]*"
       }
     },
     "group_meta": {
@@ -268,7 +268,7 @@
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "\\s+(?:bgm|se)[^\\n]*"
+        "value": "[ \\t]+(?:bgm|se)[^\\n]*"
       }
     },
     "timesig_meta": {
@@ -324,7 +324,7 @@
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "\\s+(?:\\d+\\s*\\/\\s*\\d+|no)[^\\n]*"
+        "value": "[ \\t]+(?:\\d+[ \\t]*\\/[ \\t]*\\d+|no)[^\\n]*"
       }
     },
     "generic_meta": {
@@ -367,7 +367,7 @@
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "\\s+[^\\n]*"
+        "value": "[ \\t]+\\S[^\\n]*"
       }
     },
     "at_command": {

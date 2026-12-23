@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # src/ must be what this version of the CLI generates.
+      - run: npm install --global tree-sitter-cli@0.26.3
+      - run: tree-sitter generate && git diff --exit-code
+      - run: tree-sitter test
